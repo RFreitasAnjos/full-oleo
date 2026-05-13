@@ -3,7 +3,7 @@
 	import { Users, DollarSign, UserPlus, TrendingUp } from '@lucide/svelte'
 	import StatsCard from '$lib/components/dashboard/StatsCard.svelte'
 	import RecentActivity from '$lib/components/dashboard/RecentActivity.svelte'
-	import BarChart from '$lib/components/dashboard/BarChart.svelte'
+	import LineChart from '$lib/components/dashboard/LineChart.svelte'
 	import { currentUser } from '$lib/stores/auth.store'
 	import type { PageData } from './$types'
 
@@ -34,6 +34,20 @@
 			Aqui está o resumo do que está acontecendo hoje.
 		</p>
 	</div>
+   <!-- Charts row -->
+   <div class="grid gap-4 lg:grid-cols-2">
+      <LineChart
+         title="Crescimento de usuários"
+         data={data.dashboard.userGrowth}
+         strokeColor="var(--muted-foreground)"
+      />
+      <LineChart
+         title="Receita mensal (R$)"
+         data={data.dashboard.revenueByMonth}
+         strokeColor="var(--muted-foreground)"
+         valuePrefix="R$ "
+      />
+   </div>
 
 	<!-- Stats grid -->
 	<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -47,20 +61,6 @@
 		{/each}
 	</div>
 
-	<!-- Charts row -->
-	<div class="grid gap-4 lg:grid-cols-2">
-		<BarChart
-			title="Crescimento de usuários"
-			data={data.dashboard.userGrowth}
-			color="bg-primary"
-		/>
-		<BarChart
-			title="Receita mensal (R$)"
-			data={data.dashboard.revenueByMonth}
-			color="bg-violet-500"
-			valuePrefix="R$ "
-		/>
-	</div>
 
 	<!-- Activity -->
 	<RecentActivity items={data.dashboard.recentActivity} />

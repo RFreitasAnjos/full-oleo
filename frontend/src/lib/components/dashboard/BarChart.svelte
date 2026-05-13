@@ -39,21 +39,20 @@
 
 	<div class="px-5 pb-5 pt-4">
 		<!-- Bar chart -->
-		<div class="flex h-36 items-end gap-1.5">
+		<div class="flex h-40 gap-1.5">
 			{#each data as point (point.label)}
-				<div class="group flex flex-1 flex-col items-center gap-1">
-					<div class="relative w-full">
+				<div class="group flex flex-1 flex-col justify-end">
+					<div
+						class="relative w-full rounded-sm {color} opacity-80 transition-all duration-300 hover:opacity-100"
+						style="height: {getHeight(point.value)}"
+					>
 						<!-- Tooltip -->
 						<div
-							class="pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded bg-foreground px-1.5 py-0.5 text-[10px] text-background opacity-0 shadow transition-opacity group-hover:opacity-100"
+							class="pointer-events-none absolute -top-7 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded bg-foreground px-1.5 py-0.5 text-[10px] text-background opacity-0 shadow transition-opacity group-hover:opacity-100"
 						>
 							{formatValue(point.value)}
 						</div>
 					</div>
-					<div
-						class="w-full rounded-sm {color} opacity-80 transition-all duration-300 hover:opacity-100"
-						style="height: {getHeight(point.value)}"
-					></div>
 				</div>
 			{/each}
 		</div>

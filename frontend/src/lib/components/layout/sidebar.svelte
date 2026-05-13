@@ -5,6 +5,7 @@
 	import {
 		LayoutDashboard,
 		Users,
+      Box,
 		Settings,
 		ChevronLeft,
 		ChevronRight,
@@ -28,6 +29,7 @@
 	const navItems: NavItem[] = [
 		{ label: 'Dashboard', href: ROUTES.DASHBOARD, icon: LayoutDashboard },
 		{ label: 'Usuários', href: ROUTES.USERS, icon: Users },
+      { label: 'Produtos', href: ROUTES.PRODUCTS, icon: Box },
 		{ label: 'Configurações', href: ROUTES.SETTINGS, icon: Settings }
 	]
 
