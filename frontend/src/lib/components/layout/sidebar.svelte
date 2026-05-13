@@ -10,7 +10,7 @@
 		ChevronLeft,
 		ChevronRight,
 		LogOut,
-		Zap,
+		Droplets,
 		X
 	} from '@lucide/svelte'
 	import { Button } from '$lib/components/ui/button'
@@ -98,13 +98,13 @@
 		{#if !$sidebarCollapsed}
 			<div class="flex items-center gap-2">
 				<div class="flex h-7 w-7 items-center justify-center rounded-lg bg-primary">
-					<Zap class="h-4 w-4 text-primary-foreground" />
+					<Droplets class="h-4 w-4 text-primary-foreground" />
 				</div>
 				<span class="font-semibold tracking-tight text-foreground">Fulloleo</span>
 			</div>
 		{:else}
 			<div class="mx-auto flex h-7 w-7 items-center justify-center rounded-lg bg-primary">
-				<Zap class="h-4 w-4 text-primary-foreground" />
+				<Droplets class="h-4 w-4 text-primary-foreground" />
 			</div>
 		{/if}
 	</div>
@@ -143,7 +143,7 @@
 				<div class="flex h-14 items-center justify-between border-b border-border px-4">
 					<div class="flex items-center gap-2">
 						<div class="flex h-7 w-7 items-center justify-center rounded-lg bg-primary">
-							<Zap class="h-4 w-4 text-primary-foreground" />
+							<Droplets class="h-4 w-4 text-primary-foreground" />
 						</div>
 						<span class="font-semibold tracking-tight text-foreground">Fulloleo</span>
 					</div>
