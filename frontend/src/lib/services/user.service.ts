@@ -2,7 +2,7 @@ import { usersMock } from '$lib/mocks/users.mock'
 import type { User, CreateUserDto, UpdateUserDto } from '$lib/types/user.type'
 import type { PaginatedResponse } from '$lib/types/api.type'
 
-export async function getUsers(): Promise<PaginatedResponse<User>> {
+async function getUsers(): Promise<PaginatedResponse<User>> {
 	await new Promise((resolve) => setTimeout(resolve, 400))
 
 	return {
@@ -14,13 +14,13 @@ export async function getUsers(): Promise<PaginatedResponse<User>> {
 	}
 }
 
-export async function getUserById(id: string): Promise<User | null> {
+async function getUserById(id: string): Promise<User | null> {
 	await new Promise((resolve) => setTimeout(resolve, 300))
 
 	return usersMock.find((u) => u.id === id) ?? null
 }
 
-export async function createUser(dto: CreateUserDto): Promise<User> {
+async function createUser(dto: CreateUserDto): Promise<User> {
 	await new Promise((resolve) => setTimeout(resolve, 500))
 
 	const newUser: User = {
@@ -35,7 +35,7 @@ export async function createUser(dto: CreateUserDto): Promise<User> {
 	return newUser
 }
 
-export async function updateUser(id: string, dto: UpdateUserDto): Promise<User> {
+async function updateUser(id: string, dto: UpdateUserDto): Promise<User> {
 	await new Promise((resolve) => setTimeout(resolve, 400))
 
 	const index = usersMock.findIndex((u) => u.id === id)
@@ -50,7 +50,7 @@ export async function updateUser(id: string, dto: UpdateUserDto): Promise<User> 
 	return usersMock[index]
 }
 
-export async function deleteUser(id: string): Promise<void> {
+async function deleteUser(id: string): Promise<void> {
 	await new Promise((resolve) => setTimeout(resolve, 400))
 
 	const index = usersMock.findIndex((u) => u.id === id)
@@ -58,3 +58,5 @@ export async function deleteUser(id: string): Promise<void> {
 
 	usersMock.splice(index, 1)
 }
+
+export { getUsers, getUserById, createUser, updateUser, deleteUser }

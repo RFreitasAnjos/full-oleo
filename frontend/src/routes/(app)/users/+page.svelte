@@ -1,7 +1,7 @@
 <script lang="ts">
    let { data } = $props();
 
-   const users = data.users.data;
+   const users = $derived(data.users.data);
 </script>
 
 <div class="space-y-6">

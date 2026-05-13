@@ -7,7 +7,8 @@ export const ROUTES = {
 	REGISTER: '/register',
 	DASHBOARD: '/dashboard',
 	USERS: '/users',
-	SETTINGS: '/settings'
+	SETTINGS: '/settings',
+	PRODUCTS: '/products'
 } as const
 
 export const PAGINATION = {

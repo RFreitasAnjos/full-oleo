@@ -3,5 +3,5 @@ import { getDashboardData } from '$lib/services/dashboard.service'
 export async function load() {
 	const dashboard = await getDashboardData()
 
-	return { dashboard }
+	return { title: 'Dashboard', dashboard }
 }

@@ -2,7 +2,7 @@
 	import { superForm } from 'sveltekit-superforms'
 	import { zodClient } from 'sveltekit-superforms/adapters'
 	import { goto } from '$app/navigation'
-	import { Zap, Loader2 } from '@lucide/svelte'
+	import { Droplets, Loader2 } from '@lucide/svelte'
 	import { Button } from '$lib/components/ui/button'
 	import { Input } from '$lib/components/ui/input'
 	import { Label } from '$lib/components/ui/label'
@@ -44,7 +44,7 @@
 		<!-- Logo -->
 		<div class="flex flex-col items-center gap-3 text-center">
 			<div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary">
-				<Zap class="h-5 w-5 text-primary-foreground" />
+				<Droplets class="h-5 w-5 text-primary-foreground" />
 			</div>
 			<div>
 				<h1 class="text-xl font-bold text-foreground">Criar sua conta</h1>

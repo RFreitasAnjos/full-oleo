@@ -1,5 +1,7 @@
 <script lang="ts">
-	import Sidebar from '$lib/components/layout/sidebar.svelte'
+   import { page } from '$app/stores'
+   import { routeTitles } from '$lib/constants/routes'
+   import Sidebar from '$lib/components/layout/sidebar.svelte'
 	import Header from '$lib/components/layout/Header.svelte'
 	import { themeStore } from '$lib/stores/theme.store'
 	import { onMount } from 'svelte'
@@ -9,7 +11,21 @@
 	onMount(() => {
 		themeStore.init()
 	})
+
+   function getPageTitle(pathname: string): string {
+      for ( const [route, title ] of Object.entries(routeTitles) ) {
+         if ( pathname.startsWith(route) ) {
+            return title
+         }
+      }
+      return 'Fulloleo'
+   }
+
 </script>
+
+<svelte:head>
+   <title>Full Oleo | {getPageTitle($page.url.pathname)}</title>
+</svelte:head>
 
 <div class="flex h-screen overflow-hidden bg-background">
 	<Sidebar />

@@ -22,6 +22,7 @@
 		if (h < 18) return 'Boa tarde'
 		return 'Boa noite'
 	}
+   
 </script>
 
 <div class="space-y-6">
@@ -31,7 +32,7 @@
 			{getGreeting()}{$currentUser ? `, ${$currentUser.name.split(' ')[0]}` : ''}!
 		</h2>
 		<p class="text-sm text-muted-foreground">
-			Aqui está o resumo do que está acontecendo hoje.
+			{data.title ? `Aqui está o resumo do que está acontecendo hoje.` : ''}
 		</p>
 	</div>
    <!-- Charts row -->
